@@ -1,0 +1,69 @@
+🦾 ESP32 Air Quality Monitoring Robot — Connections
+ESP32 Pin Configuration
+Component	ESP32 Pin	Type	Description
+MQ135 (CO₂ Sensor)	34	Analog In	Reads CO₂ concentration
+MQ7 (CO Sensor)	35	Analog In	Reads Carbon Monoxide concentration
+HC-SR04 (Ultrasonic Sensor)	26 (TRIG), 27 (ECHO)	Digital	Measures distance for obstacle detection
+L298N Motor Driver – Left Motor	IN1 → 12, IN2 → 13, ENA → 14	PWM / Digital	Controls left motor direction and speed
+L298N Motor Driver – Right Motor	IN3 → 33, IN4 → 32, ENB → 25	PWM / Digital	Controls right motor direction and speed
+Movement LEDs	Forward → 2, Backward → 4, Left → 16, Right → 17	Digital Out	Visual indicators for robot direction
+Sensor Wiring
+
+MQ135 Sensor
+
+VCC → 5V
+
+GND → GND
+
+AO → GPIO 34
+
+MQ7 Sensor
+
+VCC → 5V
+
+GND → GND
+
+AO → GPIO 35
+
+HC-SR04 Ultrasonic
+
+VCC → 5V
+
+GND → GND
+
+TRIG → GPIO 26
+
+ECHO → GPIO 27
+
+Motor Driver (L298N)
+
+Left Motor
+
+IN1 → GPIO 12
+
+IN2 → GPIO 13
+
+ENA → GPIO 14
+
+Right Motor
+
+IN3 → GPIO 33
+
+IN4 → GPIO 32
+
+ENB → GPIO 25
+
+Power
+
+L298N VCC → 6–12V (Motor Power)
+
+L298N 5V → ESP32 5V (optional, if same power source)
+
+L298N GND → ESP32 GND
+
+LED Indicators
+LED Function	ESP32 Pin	Connection
+Forward (Green)	2	→ 220Ω resistor → GND
+Backward (Blue)	4	→ 220Ω resistor → GND
+Left (Yellow)	16	→ 220Ω resistor → GND
+Right (Orange)	17	→ 220Ω resistor → GND
